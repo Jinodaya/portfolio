@@ -1,0 +1,57 @@
+import React from "react";
+
+const groups = [
+  { title: "Programming Languages", items: ["C", "C++", "Python", "Java", "JavaScript"] },
+  { title: "Frontend Development", items: ["HTML", "CSS", "React", "Bootstrap", "Tailwind CSS"] },
+  { title: "Backend Development", items: ["Node.js", "Express.js", "Django", "REST APIs"] },
+  { title: "Databases", items: ["MongoDB", "MySQL"] },
+  { title: "AI & Machine Learning", items: ["AI/ML Fundamentals", "NumPy", "Pandas", "Data Visualization", "LLM Fundamentals", "Prompt Engineering"] },
+  { title: "Tools & Platforms", items: ["Git", "GitHub", "Postman", "Google AI Studio", "Gemini Gems", "VS Code"] },
+];
+
+const profiles = [
+  { name: "GitHub", url: "https://github.com/Jinodaya" },
+  { name: "LinkedIn", url: "https://www.linkedin.com/in/jinodayadevi25" },
+];
+
+export default function Skills() {
+  return (
+    <section id="skills" className="section skills-section">
+      <div className="section-content skills-content">
+        <p className="eyebrow">TECHNOLOGIES &amp; WORKFLOW</p>
+        <h2 className="section-title">Technical <span>Skills</span></h2>
+        <p className="section-lead">
+          My current toolkit—technologies I have learned, practiced, or explored
+          through coursework and projects.
+        </p>
+
+        <div className="skills-grid">
+          {groups.map(group => (
+            <article className="skill-card" key={group.title}>
+              <h3>{group.title}</h3>
+              <div className="skill-chips">
+                {group.items.map(item => <span className="skill-chip" key={item}>{item}</span>)}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="profile-links">
+          <h3>Professional profiles</h3>
+          <p>Connect with me or explore my code and projects.</p>
+          <div className="profile-link-list">
+            {profiles.map(profile => (
+              <a key={profile.name} href={profile.url} target="_blank" rel="noreferrer">
+                {profile.name} <span>↗</span>
+              </a>
+            ))}
+          </div>
+          <p className="coding-note">
+            Coding practice: LeetCode &amp; CodeChef — used for problem-solving practice
+            and improving algorithmic thinking.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,38 @@
+import React from "react";
+import { FaGithub, FaLinkedinIn, FaArrowDown } from "react-icons/fa";
+
+export default function Home() {
+  const scrollToAbout = () => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+
+  return (
+    <section id="home" className="section home-section">
+      <div className="home-inner home-no-photo">
+        <div className="home-copy">
+          <p className="eyebrow">HELLO, I'M</p>
+          <h1>Jinodaya Devi</h1>
+          <h2>Information Technology Student <span className="accent">&amp; Developer</span></h2>
+          <p className="intro">
+            I am an Information Technology student interested in software development,
+            web technologies, and artificial intelligence. I enjoy learning how things
+            work, solving coding problems, and turning ideas into practical projects.
+          </p>
+          <p className="intro extra-intro">
+            Currently strengthening my development skills, exploring AI and ML concepts,
+            and looking for opportunities to learn through real-world work and internships.
+          </p>
+          <div className="home-actions">
+            <button className="primary-btn" onClick={scrollToAbout}>Explore my portfolio <FaArrowDown /></button>
+            <a className="social-link" href="https://github.com/Jinodaya" target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub /></a>
+            <a className="social-link" href="https://www.linkedin.com/in/jinodayadevi25" target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedinIn /></a>
+          </div>
+          <div className="hero-facts">
+            <div><strong>8.54</strong><span>CGPA</span></div>
+            <div><strong>IT</strong><span>Undergraduate</span></div>
+            <div><strong>Web + AI</strong><span>Areas of interest</span></div>
+          </div>
+        </div>
+      </div>
+      <div className="scroll-hint">SCROLL TO EXPLORE <span></span></div>
+    </section>
+  );
+}

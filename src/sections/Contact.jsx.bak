@@ -1,0 +1,56 @@
+import React, { useState } from "react";
+import { FaGithub, FaLinkedinIn, FaEnvelope, FaPhone, FaPaperPlane } from "react-icons/fa";
+
+const contactEmail = "jinodaya25@gmail.com";
+
+export default function Contact() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState("");
+
+  const sendEmail = (e) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(`Portfolio contact from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+    setStatus("Your email app should open with the message filled in. Review it and press Send in your email app.");
+  };
+
+  return (
+    <section id="contact" className="section contact-section">
+      <div className="section-content contact-content">
+        <p className="eyebrow">CONTACT</p>
+        <h2 className="section-title">Let's <span>Connect</span></h2>
+        <p className="section-lead">
+          I'm interested in internship opportunities, learning from real development
+          teams, collaborating on projects, and connecting with people in technology.
+          Feel free to reach out.
+        </p>
+        <div className="contact-grid">
+          <div className="contact-details">
+            <a className="contact-item" href={`mailto:${contactEmail}`}>
+              <span className="contact-icon"><FaEnvelope /></span>
+              <span><small>Email</small><strong>{contactEmail}</strong></span>
+            </a>
+            <a className="contact-item" href="tel:+916385586933">
+              <span className="contact-icon"><FaPhone /></span>
+              <span><small>Phone</small><strong>+91 63855 86933</strong></span>
+            </a>
+            <div className="social-row">
+              <a href="https://github.com/Jinodaya" target="_blank" rel="noreferrer"><FaGithub /> GitHub</a>
+              <a href="https://www.linkedin.com/in/jinodayadevi25" target="_blank" rel="noreferrer"><FaLinkedinIn /> LinkedIn</a>
+            </div>
+          </div>
+          <form className="contact-form" onSubmit={sendEmail}>
+            <label>Your name<input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="Name" required /></label>
+            <label>Your email<input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" required /></label>
+            <label>Your message<textarea value={message} onChange={e => setMessage(e.target.value)} placeholder="Write your message..." rows={5} required /></label>
+            <button className="primary-btn send-btn" type="submit">Continue to email <FaPaperPlane /></button>
+            {status && <p className="form-status" role="status">{status}</p>}
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}

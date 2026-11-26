@@ -1,0 +1,78 @@
+import React from "react";
+
+export default function About() {
+  return (
+    <section id="about" className="section about-section">
+      <div className="section-grid about-grid about-no-photo">
+        <div className="section-content">
+          <p className="eyebrow">PROFILE & BACKGROUND</p>
+          <h2 className="section-title">About <span>Me</span></h2>
+
+          <p>
+            I am currently pursuing a B.Tech in Information Technology at Velammal
+            Engineering College. My interests include software development, full-stack
+            web development, problem-solving, and learning how AI-based technologies
+            can be used in real applications.
+          </p>
+          <p>
+            I have been building my foundation across programming languages and web
+            technologies, from writing basic programs to working with frontend
+            interfaces, backend services, databases, and APIs. I enjoy understanding
+            how the different parts of an application connect rather than focusing
+            only on the user interface.
+          </p>
+          <p>
+            I also practice problem-solving on LeetCode, where I work on coding
+            questions to improve my logic, data structures, algorithmic thinking,
+            and ability to approach unfamiliar problems. I am continuing to build
+            consistency and improve how I analyze and solve problems.
+          </p>
+          <p>
+            Alongside development, I have started learning AI and machine learning
+            fundamentals and exploring large language models, prompting, and AI tools.
+            I am still learning these areas and want to gain practical experience
+            through projects and internships.
+          </p>
+
+          <div className="education-card">
+            <div className="education-mark">🎓</div>
+            <div>
+              <h3>B.Tech — Information Technology</h3>
+              <p>Velammal Engineering College · 2024–2028</p>
+              <strong>CGPA: 8.54 / 10</strong>
+            </div>
+          </div>
+
+          <div className="about-subsection">
+            <h3>What I'm currently working on</h3>
+            <ul>
+              <li>Improving full-stack development skills and building projects.</li>
+              <li>Practicing coding problems and strengthening data structures and algorithms.</li>
+              <li>Learning AI, ML, and LLM concepts at a foundational level.</li>
+              <li>Exploring development tools and APIs through hands-on practice.</li>
+              <li>Preparing for internship opportunities where I can contribute and learn.</li>
+            </ul>
+          </div>
+
+          <div className="about-subsection">
+            <h3>Areas of interest</h3>
+            <div className="about-tags">
+              <span>Full-Stack Development</span><span>Backend Development</span>
+              <span>AI &amp; ML</span><span>Problem Solving</span>
+              <span>Application Development</span><span>APIs</span>
+            </div>
+          </div>
+
+          <div className="about-subsection">
+            <h3>Coding practice</h3>
+            <p>
+              I regularly work on programming challenges and use platforms such as
+              LeetCode and CodeChef to practice logic, improve coding fluency,
+              and learn different approaches to problem solving.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
